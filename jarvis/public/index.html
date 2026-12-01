@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>J.A.R.V.I.S.</title>
+<meta name="theme-color" content="#05080f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="fase-espera">
+
+<!-- ESPERA -->
+<section class="espera" id="espera">
+  <div class="espera-centro">
+    <div class="espera-titulo"><i class="ponto"></i> J.A.R.V.I.S. <span>— em espera</span></div>
+    <button class="botao-armar" id="botaoArmar" type="button"><span>Clique para armar</span></button>
+    <div class="espera-dica" id="esperaDica">O navegador precisa de um clique para liberar microfone e áudio.</div>
+    <div class="espera-ouvi" id="esperaOuvi" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- BOOT -->
+<section class="boot" id="boot" hidden>
+  <div class="boot-centro">
+    <h1 class="boot-titulo" id="bootTitulo">J.A.R.V.I.S.</h1>
+    <div class="boot-sub">Just A Rather Very Intelligent System</div>
+    <ul class="boot-lista" id="bootLista"></ul>
+    <div class="boot-barra"><i id="bootProg"></i></div>
+    <div class="boot-pct" id="bootPct">0%</div>
+  </div>
+</section>
+
+<!-- HUD -->
+<div class="hud" id="hud" hidden>
+  <header class="faixa" id="faixa">
+    <span class="faixa-rotulo">JARVIS // TERMINAL</span>
+    <span class="faixa-texto" id="faixaTexto"></span><span class="cursor"></span>
+    <span class="faixa-online" id="faixaOnline">ONLINE</span>
+  </header>
+
+  <aside class="lat lat-esq" aria-label="Relógio e status">
+    <div class="hbox relogio">
+      <h3>HORÁRIO LOCAL</h3>
+      <div class="hora-grande" id="relogio">--:--:--</div>
+      <div class="data" id="dataHoje"></div>
+    </div>
+    <div class="hbox">
+      <h3>STATUS DO SISTEMA</h3>
+      <ul class="status-lista" id="statusLista"></ul>
+    </div>
+  </aside>
+
+  <main class="palco" id="palco">
+    <section class="coluna-orb" id="colunaOrb">
+      <button class="orb-botao" id="orbBotao" type="button" aria-label="Falar com o Jarvis. Clique ou segure a tecla Espaço.">
+        <canvas id="orb"></canvas>
+      </button>
+      <div class="estado" id="estado" aria-live="polite">EM ESPERA</div>
+      <div class="eq" id="eq" aria-hidden="true"></div>
+      <div class="transcricao" id="transcricao" aria-live="polite">
+        <div class="voce" id="linhaVoce"></div>
+        <div class="jarvis" id="linhaJarvis"></div>
+      </div>
+    </section>
+    <section class="coluna-painel" id="colunaPainel" aria-label="Painel">
+      <div class="painel-vazio" id="painelSlot"></div>
+    </section>
+  </main>
+
+  <aside class="lat lat-dir" aria-label="Registro e território">
+    <div class="hbox">
+      <h3>TERRITÓRIO</h3>
+      <div class="kpis-hud" id="kpisHud"><div class="kpi-h"><b>--</b><span>carregando</span></div></div>
+    </div>
+    <div class="hbox log-box">
+      <h3>REGISTRO DE EVENTOS</h3>
+      <ul class="log" id="log"></ul>
+    </div>
+  </aside>
+</div>
+
+<div class="aviso" id="aviso" role="status" hidden></div>
+
+<form class="barra" id="barra" autocomplete="off" hidden>
+  <input id="campo" type="text" inputmode="text" placeholder="Digite o pedido: &quot;minha agenda&quot;, &quot;busca a cidade Campinas&quot;…" aria-label="Digite o pedido">
+  <button type="submit" aria-label="Enviar">ENVIAR</button>
+</form>
+
+<script src="orb.js"></script>
+<script src="panels.js"></script>
+<script src="audio.js"></script>
+<script src="hud.js"></script>
+<script src="boot.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

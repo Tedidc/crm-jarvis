@@ -1,0 +1,21 @@
+# segredos e dados reais NUNCA entram aqui
+.env
+*.env.local
+base.json
+autobot-D.json
+dados-estudo/
+*.log
+
+# dependências e gerados
+node_modules/
+.turbo/
+
+# voz: modelo, referências e cache ficam só na sua máquina
+jarvis/voz/.venv/
+jarvis/voz/cache/
+jarvis/voz/referencias/
+jarvis/voz/amostras/
+jarvis/voz/latentes.pt
+jarvis/voz/*.mp3
+jarvis/voz/*.wav
+jarvis/public/audio/*.mp3
